@@ -25,15 +25,15 @@ function initFloatingWhatsApp() {
   if (document.querySelector('.whatsapp-float')) return;
   const wa = document.createElement('a');
   wa.className = 'whatsapp-float';
-  wa.href = 'https://wa.me/27763631820?text=Hi%20NAS%2C%20I%20would%20like%20to%20discuss%20Cyber%20Resilience%20%26%20Managed%20IT%20for%20my%20business.';
+  wa.href = 'https://wa.me/27768624693?text=Hi%20NAS%2C%20I%20would%20like%20to%20discuss%20Cyber%20Resilience%20%26%20Managed%20IT%20for%20my%20business.';
   wa.target = '_blank';
   wa.rel = 'noopener noreferrer';
-  wa.setAttribute('aria-label', 'Chat with NAS on WhatsApp (076 363 1820)');
+  wa.setAttribute('aria-label', 'Chat with NAS on WhatsApp (076 862 4693)');
   wa.innerHTML = `
     <span class="whatsapp-float-icon"><i class="fa-brands fa-whatsapp"></i></span>
     <span class="whatsapp-float-text">
       <span class="whatsapp-float-label">WhatsApp Us</span>
-      <span class="whatsapp-float-number">076 363 1820</span>
+      <span class="whatsapp-float-number">076 862 4693</span>
     </span>
   `;
   document.body.appendChild(wa);
@@ -1094,7 +1094,7 @@ function initFormHandler() {
 
         openModal(
           'Enquiry Sent Successfully',
-          `Thank you ${data.name || 'there'}. Your enquiry for ${data.company || 'your business'} has been emailed directly to our team at info@newagesolution.co.za. We will respond shortly—or you can message us immediately on WhatsApp (+27 76 363 1820).`
+          `Thank you ${data.name || 'there'}. Your enquiry for ${data.company || 'your business'} has been emailed directly to our team at info@newagesolution.co.za. We will respond shortly—or you can message us immediately on WhatsApp (+27 76 862 4693).`
         );
         form.reset();
       } catch (err) {
@@ -1103,9 +1103,9 @@ function initFormHandler() {
         );
         openModal(
           'Direct Contact Fallback',
-          `We could not reach the email relay right now. Please email info@newagesolution.co.za directly or click OK to send your details via WhatsApp (+27 76 363 1820).`
+          `We could not reach the email relay right now. Please email info@newagesolution.co.za directly or click OK to send your details via WhatsApp (+27 76 862 4693).`
         );
-        window.open(`https://wa.me/27763631820?text=${waMsg}`, '_blank', 'noopener');
+        window.open(`https://wa.me/27768624693?text=${waMsg}`, '_blank', 'noopener');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
