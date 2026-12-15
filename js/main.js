@@ -1069,19 +1069,51 @@ function initFormHandler() {
 
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
+      const selectedServices = formData.getAll('services');
       const formTitle = form.id === 'assessment-form'
         ? 'New NAS Cyber Resilience Assessment Request'
         : 'New NAS Website Contact Enquiry';
 
+      // Build structured payload for NAS Command Center CRM webhook
+      const empMap = { '5-15': 10, '15-25': 20, '25-50': 35, '50-100': 75, '100+': 100 };
+      const parsedUsers = parseInt(data.workstations, 10) || empMap[data.employees] || 10;
+      const crmNotesParts = [];
+      if (data.platform) crmNotesParts.push(`Platform: ${data.platform}`);
+      if (data.it_provider) crmNotesParts.push(`Current IT: ${data.it_provider}`);
+      if (data.servers) crmNotesParts.push(`Servers: ${data.servers}`);
+      if (data.website) crmNotesParts.push(`Website: ${data.website}`);
+      if (data.message || data.notes) crmNotesParts.push(`Message: ${data.message || data.notes}`);
+
+      const crmPayload = {
+        name: data.name || '',
+        company: data.company || '',
+        companyType: 'SME',
+        email: data.email || '',
+        phone: data.phone || '',
+        users: parsedUsers,
+        interests: selectedServices.length ? selectedServices : ['NAS Business Secure'],
+        status: 'Interested',
+        source: form.id === 'assessment-form' ? 'NAS Website Assessment' : 'NAS Website Contact',
+        notes: crmNotesParts.join(' | ') || 'Submitted Free Cyber Resilience Assessment on newagesolution.co.za'
+      };
+
       const payload = {
         ...data,
+        services: selectedServices.join(', '),
         _subject: `${formTitle} — ${data.company || data.name || 'Website Lead'}`,
         _template: 'table',
         _captcha: 'false'
       };
 
       try {
-        const res = await fetch('https://formsubmit.co/ajax/info@newagesolution.co.za', {
+        // Send to NAS Command Center CRM + FormSubmit email relay in parallel
+        const crmPromise = fetch('https://nas-command-center.vercel.app/api/leads/webhook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(crmPayload)
+        }).catch(() => null);
+
+        const emailPromise = fetch('https://formsubmit.co/ajax/info@newagesolution.co.za', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -1090,7 +1122,10 @@ function initFormHandler() {
           body: JSON.stringify(payload)
         });
 
-        if (!res.ok) throw new Error('Email relay returned ' + res.status);
+        const [crmRes, emailRes] = await Promise.all([crmPromise, emailPromise]);
+        if (!emailRes.ok && !(crmRes && crmRes.ok)) {
+          throw new Error('Submission failed');
+        }
 
         openModal(
           'Enquiry Sent Successfully',
