@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="stylesheet" href="css/enterprise-inner.css?v=3">
+  <link rel="stylesheet" href="css/storefront.css?v=1">
   <link rel="canonical" href="https://www.newagesolution.co.za/packages.html">
   <meta property="og:image" content="https://www.newagesolution.co.za/images/og-share.jpg">
   <meta property="og:url" content="https://www.newagesolution.co.za/packages.html">
@@ -123,6 +124,237 @@
     </section>
 
 
+    <!-- INTERACTIVE E-COMMERCE PACKAGE CONFIGURATOR & SELF-SERVE STOREFRONT -->
+    <section class="section-padding" id="nas-configurator" style="background: var(--bg-surface); padding-bottom: 30px;">
+      <div class="container nas-store-wrap">
+        <div class="center-text" style="margin-bottom:32px;">
+          <div class="pill-badge"><i class="fa-solid fa-bolt"></i> Instant Online Plan Builder</div>
+          <h2 class="h2-section">Build Your Cyber Protection Plan in 30 Seconds.</h2>
+          <p class="subhead" style="max-width:740px;">Transparent South African Rand pricing with zero hidden fees. Select your tier, slide your team size, add server or DR protection, and activate online or send straight to WhatsApp.</p>
+        </div>
+
+        <!-- Fast-Start Tripwire / Lead-Magnet Bar -->
+        <div class="nas-tripwire-grid">
+          <div class="nas-tripwire-card">
+            <div>
+              <span class="nas-tripwire-tag">FREE • 60 SECONDS</span>
+              <h3>Not Sure What You Need? Take the Cyber Risk Score Quiz</h3>
+              <p>Answer 8 quick questions to get an instant Red/Amber/Green Risk Score, see your exact POPIA &amp; M365 gaps, and unlock a recommended plan.</p>
+            </div>
+            <div class="nas-tripwire-cta">
+              <a href="cyber-risk-quiz.html" class="btn btn-outline btn-sm">Check Risk Score <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="nas-tripwire-card dark-accent">
+            <div>
+              <span class="nas-tripwire-tag">INSTANT STARTER PACK • R1,999 ONCE-OFF</span>
+              <h3>M365 Security &amp; POPIA Quick-Lockdown</h3>
+              <p>Fast, fixed-price entry audit &amp; MFA/tenant hardening for SMEs wanting immediate protection before committing to a monthly retainer.</p>
+            </div>
+            <div class="nas-tripwire-cta">
+              <button type="button" id="btn-add-starter-pack" class="btn btn-cyan btn-sm"><i class="fa-solid fa-cart-plus"></i> Add to Plan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Configurator + Sticky Live Cart -->
+        <div class="nas-config-shell">
+          <!-- LEFT: INTERACTIVE BUILDER -->
+          <div class="nas-config-panel">
+            <!-- Step 1: Tier -->
+            <div class="nas-step-block">
+              <div class="nas-step-head">
+                <div class="nas-step-title"><span class="nas-step-num">1</span> Choose Your Protection Tier</div>
+                <div class="nas-billing-toggle" role="group" aria-label="Billing Cycle">
+                  <button type="button" class="nas-billing-btn active" data-billing="monthly">Monthly</button>
+                  <button type="button" class="nas-billing-btn" data-billing="annual">Annual <span class="nas-save-pill">-10%</span></button>
+                </div>
+              </div>
+
+              <div class="nas-tier-grid">
+                <button type="button" class="nas-tier-opt" data-tier="essential">
+                  <div class="nas-tier-name">NAS Essential</div>
+                  <div class="nas-tier-price">R699 <span>/user/mo</span></div>
+                  <div class="nas-tier-desc">Workstation cloud backup (300 GB) + Independent M365 backup &amp; daily monitoring.</div>
+                </button>
+
+                <button type="button" class="nas-tier-opt active" data-tier="secure">
+                  <span class="nas-tier-popular">Most Popular</span>
+                  <div class="nas-tier-name">NAS Business Secure</div>
+                  <div class="nas-tier-price">R999 <span>/user/mo</span></div>
+                  <div class="nas-tier-desc">Full backup + Anti-Ransomware EDR, 24/7 RMM patching &amp; phishing training.</div>
+                </button>
+
+                <button type="button" class="nas-tier-opt" data-tier="complete">
+                  <div class="nas-tier-name">NAS Complete</div>
+                  <div class="nas-tier-price">R1,499 <span>/user/mo</span></div>
+                  <div class="nas-tier-desc">Maximum resilience + Endpoint DLP, full M365 posture defense &amp; POPIA safeguards.</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Users -->
+            <div class="nas-step-block">
+              <div class="nas-step-head">
+                <div class="nas-step-title"><span class="nas-step-num">2</span> How Many Users / Workstations?</div>
+                <span style="font-size:0.8rem; color:#64748b; font-weight:600;">Scales seamlessly from 1 to 250+</span>
+              </div>
+
+              <div class="nas-users-row">
+                <div class="nas-slider-wrap">
+                  <input type="range" id="cfg-users-slider" class="nas-range" min="1" max="100" value="10" aria-label="Number of Users">
+                </div>
+                <div class="nas-stepper">
+                  <button type="button" id="cfg-users-minus" aria-label="Decrease users">−</button>
+                  <input type="number" id="cfg-users-input" min="1" max="250" value="10" aria-label="Users count">
+                  <button type="button" id="cfg-users-plus" aria-label="Increase users">+</button>
+                </div>
+              </div>
+
+              <div class="nas-preset-chips">
+                <button type="button" class="nas-preset-chip" data-users="5">5 Users</button>
+                <button type="button" class="nas-preset-chip active" data-users="10">10 Users</button>
+                <button type="button" class="nas-preset-chip" data-users="20">20 Users</button>
+                <button type="button" class="nas-preset-chip" data-users="35">35 Users</button>
+                <button type="button" class="nas-preset-chip" data-users="50">50 Users</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Add-Ons -->
+            <div class="nas-step-block">
+              <div class="nas-step-head">
+                <div class="nas-step-title"><span class="nas-step-num">3</span> Optional Enterprise Add-Ons</div>
+                <span style="font-size:0.8rem; color:#64748b; font-weight:600;">Add servers, DR, or 24/7 MDR</span>
+              </div>
+
+              <div class="nas-addons-list">
+                <div class="nas-addon-row" id="row-servers">
+                  <div class="nas-addon-info">
+                    <h4>Physical / Virtual Server Backup (Windows, Linux, Hyper-V, VMware)</h4>
+                    <p>Immutable off-site cloud backup &amp; daily monitoring for ERP, Pastel/Sage, or SQL servers.</p>
+                  </div>
+                  <div class="nas-addon-ctrl">
+                    <span class="nas-addon-price">R850 / srv</span>
+                    <div class="nas-stepper">
+                      <button type="button" id="srv-minus">−</button>
+                      <input type="number" id="cfg-servers" min="0" max="25" value="0" aria-label="Servers">
+                      <button type="button" id="srv-plus">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nas-addon-row" id="row-dr">
+                  <div class="nas-addon-info">
+                    <h4>Cloud Disaster Recovery (DR) Failover</h4>
+                    <p>Rapid cloud spin-up &amp; tested failback for business-critical servers during major outages.</p>
+                  </div>
+                  <div class="nas-addon-ctrl">
+                    <span class="nas-addon-price">R1,500 / srv</span>
+                    <div class="nas-stepper">
+                      <button type="button" id="dr-minus">−</button>
+                      <input type="number" id="cfg-dr" min="0" max="15" value="0" aria-label="DR Servers">
+                      <button type="button" id="dr-plus">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nas-addon-row" id="row-mdr">
+                  <div class="nas-addon-info">
+                    <h4>24/7 Managed Detection &amp; Response (MDR SOC)</h4>
+                    <p>Active overnight &amp; weekend threat investigation and rapid containment for every user.</p>
+                  </div>
+                  <div class="nas-addon-ctrl">
+                    <span class="nas-addon-price">+R250 / user</span>
+                    <input type="checkbox" id="cfg-mdr" class="nas-toggle-check" aria-label="Include 24/7 MDR">
+                  </div>
+                </div>
+
+                <div class="nas-addon-row" id="row-gws">
+                  <div class="nas-addon-info">
+                    <h4>Google Workspace Cloud Backup</h4>
+                    <p>Independent cloud-to-cloud backup for Gmail, Google Drive, Shared Drives &amp; Contacts.</p>
+                  </div>
+                  <div class="nas-addon-ctrl">
+                    <span class="nas-addon-price">R120 / seat</span>
+                    <div class="nas-stepper">
+                      <button type="button" id="gws-minus">−</button>
+                      <input type="number" id="cfg-gws" min="0" max="100" value="0" aria-label="Google Workspace seats">
+                      <button type="button" id="gws-plus">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nas-addon-row" id="row-starter">
+                  <div class="nas-addon-info">
+                    <h4>Starter Pack: M365 Security &amp; POPIA Quick-Lockdown (Once-Off)</h4>
+                    <p>Immediate MFA enforcement, risky forwarding audit &amp; Executive Risk Scorecard delivered in 48 hours.</p>
+                  </div>
+                  <div class="nas-addon-ctrl">
+                    <span class="nas-addon-price">R1,999 once-off</span>
+                    <input type="checkbox" id="cfg-starter" class="nas-toggle-check" aria-label="Include Starter Pack">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: STICKY LIVE CART & INSTANT CHECKOUT -->
+          <aside class="nas-cart-card" aria-label="Your Live Plan Summary">
+            <div class="nas-cart-header">
+              <h3><i class="fa-solid fa-shield-halved" style="color:#38bdf8; margin-right:8px;"></i>Your Protection Plan</h3>
+              <span class="nas-cart-badge">Live ZAR Quote</span>
+            </div>
+
+            <div class="nas-cart-body">
+              <div class="nas-cart-lines" id="cart-lines"></div>
+
+              <div class="nas-cart-total-box">
+                <div class="nas-total-row">
+                  <span class="nas-total-label">Estimated Monthly (Excl. VAT)</span>
+                  <span class="nas-total-amount" id="cart-total-excl">R9,990</span>
+                </div>
+                <div class="nas-total-sub">
+                  <span id="cart-total-vat">VAT (15%): R1,499</span>
+                  <span id="cart-total-incl">Incl. VAT: R11,489/mo</span>
+                </div>
+                <div class="nas-onceoff-pill" id="cart-onceoff-row" style="display:none;">
+                  <span>+ Once-Off Starter Pack</span>
+                  <span id="cart-onceoff-amt">R1,999 excl. VAT</span>
+                </div>
+              </div>
+
+              <div class="nas-cart-form">
+                <input type="text" id="cart-company" class="nas-cart-input" placeholder="Company Name">
+                <input type="text" id="cart-name" class="nas-cart-input" placeholder="Your Full Name *">
+                <input type="email" id="cart-email" class="nas-cart-input" placeholder="Work Email *">
+                <input type="tel" id="cart-phone" class="nas-cart-input" placeholder="WhatsApp / Phone *">
+              </div>
+              <div id="cart-form-msg" style="display:none; color:#fca5a5; font-size:0.78rem; margin:-8px 0 12px 0;"></div>
+
+              <div class="nas-cart-actions">
+                <button type="button" id="btn-cart-activate" class="nas-btn-pay">
+                  <i class="fa-solid fa-lock"></i> Activate &amp; Order Online
+                </button>
+                <a id="btn-cart-whatsapp" href="https://wa.me/27768624693" target="_blank" rel="noopener noreferrer" class="nas-btn-wa">
+                  <i class="fa-brands fa-whatsapp" style="font-size:1.1rem; color:#25d366;"></i> Send Plan to WhatsApp (076 862 4693)
+                </a>
+                <button type="button" id="btn-cart-print" class="nas-btn-quote">
+                  <i class="fa-solid fa-file-pdf"></i> Print / Save Instant Quote (PDF)
+                </button>
+              </div>
+
+              <div class="nas-trust-strip">
+                <span><i class="fa-solid fa-check" style="color:#38bdf8;"></i> Zero hidden fees</span>
+                <span><i class="fa-solid fa-check" style="color:#38bdf8;"></i> POPIA-aligned</span>
+                <span><i class="fa-solid fa-check" style="color:#38bdf8;"></i> Co-managed friendly</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- PACKAGES GRID -->
     <section class="section-padding" style="background: var(--bg-surface);">
       <div class="container">
@@ -130,9 +362,12 @@
           <img src="images/hero-consultation.jpg" alt="Senior cybersecurity advisor reviewing a security report with a business director" loading="lazy">
           <div class="eb-editorial-split-body">
             <div class="pill-badge" style="margin-bottom:14px;">Tailored Scoping</div>
-            <h2>Not Sure Which Package Fits Your Environment?</h2>
-            <p>Every business has a different mix of workstations, servers, Microsoft 365 licences, and compliance requirements. Start with a free, zero-obligation Cyber Resilience Assessment so we scope the exact protection you need—nothing unnecessary.</p>
-            <a href="security-assessment.html" class="btn btn-cyan btn-sm">Book Free Assessment <i class="fa-solid fa-arrow-right"></i></a>
+            <h2>Full Feature Breakdown by Tier</h2>
+            <p>Every business has a different mix of workstations, servers, Microsoft 365 licences, and compliance requirements. Compare all inclusions below or start with a free, zero-obligation Cyber Resilience Assessment.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="security-assessment.html" class="btn btn-cyan btn-sm">Book Free Assessment <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="cyber-risk-quiz.html" class="btn btn-outline btn-sm">Take 60s Risk Quiz</a>
+            </div>
           </div>
         </div>
 
@@ -162,7 +397,7 @@
             <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:16px;">
               <strong>Typical add-ons:</strong> Server backup, VM backup, Google Workspace, Mobile backup, Storage, DR.
             </div>
-            <a href="security-assessment.html" class="btn btn-outline" style="width:100%;">Discuss Essential</a>
+            <a href="#nas-configurator" data-select-tier="essential" class="btn btn-outline" style="width:100%;">Configure Essential Plan</a>
           </div>
 
           <!-- Business Secure (RECOMMENDED) -->
@@ -191,7 +426,7 @@
             <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:16px;">
               <strong>Typical add-ons:</strong> Server backup, VM backup, Advanced M365 security, MDR, DR.
             </div>
-            <a href="security-assessment.html" class="btn btn-cyan" style="width:100%;">Discuss Business Secure <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#nas-configurator" data-select-tier="secure" class="btn btn-cyan" style="width:100%;">Configure Business Secure <i class="fa-solid fa-arrow-right"></i></a>
           </div>
 
           <!-- Complete -->
@@ -217,7 +452,7 @@
             <div style="font-size:0.75rem; color:var(--text-subtle); margin-bottom:16px;">
               <strong>Typical add-ons:</strong> Ultimate Server, Ultimate VM, Disaster recovery, Managed IT.
             </div>
-            <a href="security-assessment.html" class="btn btn-outline" style="width:100%;">Discuss Complete</a>
+            <a href="#nas-configurator" data-select-tier="complete" class="btn btn-outline" style="width:100%;">Configure Complete Plan</a>
           </div>
         </div>
 
@@ -348,7 +583,25 @@
     </div>
   </footer>
 
+  <!-- INSTANT CHECKOUT / ACTIVATION CONFIRMATION MODAL -->
+  <div class="nas-modal-backdrop" id="nas-checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="nas-modal-box">
+      <button type="button" class="nas-modal-close" id="modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="pill-badge" style="margin-bottom:10px;"><i class="fa-solid fa-circle-check"></i> Order Logged • Ref <span id="modal-order-ref"></span></div>
+      <h3 id="modal-title" style="font-size:1.4rem; font-weight:800; color:#0f172a; margin-bottom:6px;">Your NAS Protection Order Is Ready!</h3>
+      <p style="font-size:0.88rem; color:#475569; line-height:1.55;">We have received your selected configuration and sent a copy to our onboarding team at <strong>info@newagesolution.co.za</strong>. For immediate same-day onboarding or PayFast/EFT invoice link, tap WhatsApp below:</p>
+      <div id="modal-order-summary"></div>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+        <a id="modal-wa-link" href="https://wa.me/27768624693" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="width:100%; background:#16a34a; border-color:#16a34a;">
+          <i class="fa-brands fa-whatsapp"></i> Fast-Track Activation on WhatsApp (076 862 4693)
+        </a>
+        <a href="security-assessment.html" class="btn btn-outline" style="width:100%;">Book 15-Min Onboarding Call Instead</a>
+      </div>
+    </div>
+  </div>
+
   <script src="js/main.js?v=6"></script>
+  <script src="js/storefront.js?v=1"></script>
   <script src="js/geo-localize.js?v=1"></script>
 </body>
 </html>

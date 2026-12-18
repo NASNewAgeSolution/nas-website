@@ -41,7 +41,10 @@ function initFloatingWhatsApp() {
 
 /* 0. EXPLOSIVE PARTICLE SHATTER & REASSEMBLY INTRO SCREEN (Facet-Glass / Velaris style) */
 function initExplosiveParticleIntro() {
-  const isHome = window.location.pathname.endsWith('index.html') || window.location.pathname === '/' || window.location.pathname === '';
+  const path = window.location.pathname || '';
+  // Never block conversion/storefront/ad landing pages with a splash intro
+  if (/packages\.html|cyber-risk-quiz\.html|security-assessment\.html/i.test(path)) return;
+  const isHome = path.endsWith('index.html') || path === '/' || path === '';
   if (!isHome && sessionStorage.getItem('nas_intro_played')) return;
   sessionStorage.setItem('nas_intro_played', '1');
 
